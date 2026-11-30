@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-faddy",
+  "version": "0.1.0",
+  "description": "Faddy nodes for n8n: a trigger for new, partial and deleted responses and published forms, and actions to create and find responses and forms.",
+  "license": "MIT",
+  "homepage": "https://faddy.app/integrations/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<GITHUB-ORG>/n8n-nodes-faddy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<GITHUB-ORG>/n8n-nodes-faddy/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "faddy",
+    "forms",
+    "surveys",
+    "quizzes"
+  ],
+  "author": {
+    "name": "Faddy",
+    "email": "support@faddy.app"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "n8n-node build && node --test test/*.test.js && TZ=Pacific/Kiritimati node --test test/shared.test.js && TZ=America/Los_Angeles node --test test/shared.test.js",
+    "test:live": "n8n-node build && node --test --test-concurrency=1 test/live/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test:e2e": "n8n-node build && node --test --test-concurrency=1 test/e2e/*.test.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/FaddyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Faddy/Faddy.node.js",
+      "dist/nodes/FaddyTrigger/FaddyTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.58.6",
+    "eslint": "9.39.4",
+    "release-it": "20.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

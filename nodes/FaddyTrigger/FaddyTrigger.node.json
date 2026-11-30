@@ -1,0 +1,10 @@
+{
+  "node": "n8n-nodes-faddy.faddyTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Data & Storage", "Productivity"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://faddy.app/integrations/n8n" }],
+    "primaryDocumentation": [{ "url": "https://faddy.app/integrations/n8n" }]
+  }
+}

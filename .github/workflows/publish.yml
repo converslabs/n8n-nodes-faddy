@@ -1,0 +1,47 @@
+# Publishes n8n-nodes-faddy to npm with provenance when a version tag (0.1.0, 1.2.3…) is
+# pushed: n8n verifies only packages published this way (since 2026-05-01). This folder is
+# the root of the package's own public repository; GitHub only runs workflows there.
+# Based on n8n's starter template (n8n-io/n8n-nodes-starter, MIT). Actions are pinned by
+# commit SHA and Node by exact version.
+#
+# First release (the package doesn't exist on npm yet, so Trusted Publishing can't be set up):
+#   1. On npmjs.com create a granular access token: publish rights, limited to new packages
+#      (or to n8n-nodes-faddy once it exists), expiring in 7 days. Save it in this repository
+#      as the Actions secret NPM_TOKEN.
+#   2. `npm run release` locally: it lints, builds, bumps the version, tags and pushes; this
+#      workflow then publishes 0.1.0 with --provenance (NPM_CONFIG_PROVENANCE=true).
+#   3. On npmjs.com → n8n-nodes-faddy → Settings → Trusted Publisher: GitHub Actions, this
+#      repository, workflow `publish.yml`. Then delete the NPM_TOKEN secret and revoke the token.
+#      From then on npm uses the workflow's OIDC token. A trusted-publisher setup that hasn't
+#      published yet expires after 2 days unused: set it up just before the next release.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm provenance (and OIDC trusted publishing)
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Node 24 ships npm 11, which trusted publishing (OIDC) needs.
+          node-version: '24.22.3'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - name: Release (lint, build, npm publish with provenance)
+        # The token only for the first release (see above). Without it npm uses OIDC.
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
