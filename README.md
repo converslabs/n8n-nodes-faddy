@@ -86,8 +86,7 @@ It creates a key with the four permissions, runs the trigger's lifecycle with a 
 
 n8n verifies a community node only when it is published from GitHub Actions with provenance.
 
-1. Decide the GitHub organisation, then create the public repository **`<GITHUB-ORG>/n8n-nodes-faddy`** (placeholder: nothing in the package names an org yet). Copy this folder to its root, including `.github/workflows/` (`publish.yml`, `ci.yml`), and add to `package.json`:
-   `"repository": {"type": "git", "url": "https://github.com/<GITHUB-ORG>/n8n-nodes-faddy.git"}` and `"bugs": {"url": "https://github.com/<GITHUB-ORG>/n8n-nodes-faddy/issues"}` (npm provenance and n8n's review both check that the repository matches).
+1. The public repository is **[`converslabs/n8n-nodes-faddy`](https://github.com/converslabs/n8n-nodes-faddy)**, exported from this folder by `integrations/bin/export-repos.sh` (including `.github/workflows/`: `publish.yml`, `ci.yml`). `package.json`'s `repository` and `bugs` point there (npm provenance and n8n's review both check that the repository matches).
 2. Publish `https://faddy.app/integrations/n8n` (the credential's and nodes' documentation link): what this README says under Credentials and Usage.
 3. **First release** (npm Trusted Publishing needs the package to exist): on npmjs.com create a granular token that may publish new packages, expiring in 7 days, and save it as the repository's Actions secret `NPM_TOKEN`. Run `npm run release` (lint, build, version bump, tag, push); the Publish workflow publishes with provenance.
 4. Then on npmjs.com → `n8n-nodes-faddy` → Settings → **Trusted Publisher**: GitHub Actions, that repository, workflow `publish.yml`. Delete the `NPM_TOKEN` secret and revoke the token: later releases use the workflow's OIDC token. A trusted-publisher setup that hasn't been used expires after 2 days, so add it shortly before the next release if it lapses.

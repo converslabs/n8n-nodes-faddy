@@ -6,10 +6,10 @@
   "homepage": "https://faddy.app/integrations/n8n",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/<GITHUB-ORG>/n8n-nodes-faddy.git"
+    "url": "git+https://github.com/converslabs/n8n-nodes-faddy.git"
   },
   "bugs": {
-    "url": "https://github.com/<GITHUB-ORG>/n8n-nodes-faddy/issues"
+    "url": "https://github.com/converslabs/n8n-nodes-faddy/issues"
   },
   "keywords": [
     "n8n-community-node-package",
